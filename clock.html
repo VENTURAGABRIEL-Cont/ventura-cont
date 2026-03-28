@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        select, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Digital Clock</h1>
+    <h2 id="clock"></h2>
+    <label for="timezone">Select Time Zone:</label>
+    <select id="timezone"></select>
+    <script>
+        const clockElement = document.getElementById('clock');
+        const timezoneSelect = document.getElementById('timezone');
+
+        const timezones = [
+            { name: 'UTC', offset: 0 },
+            { name: 'ET', offset: -5 },
+            { name: 'CT', offset: -6 },
+            { name: 'MT', offset: -7 },
+            { name: 'PT', offset: -8 },
+            { name: 'CET', offset: 1 },
+            { name: 'IST', offset: 5.5 },
+            { name: 'CST', offset: 8 },
+        ];
+
+        timezones.forEach(tz => {
+            const option = document.createElement('option');
+            option.value = tz.offset;
+            option.text = tz.name;
+            timezoneSelect.appendChild(option);
+        });
+
+        function updateClock() {
+            const selectedOffset = parseFloat(timezoneSelect.value);
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const localTime = new Date(utc + (3600000 * selectedOffset));
+            clockElement.innerText = localTime.toISOString().slice(0, 19).replace('T', ' ');
+        }
+
+        timezoneSelect.addEventListener('change', updateClock);
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
